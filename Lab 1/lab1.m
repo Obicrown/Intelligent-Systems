@@ -185,3 +185,32 @@ end
 preds = classes(bestIdx)';
 end
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% 9. Visualize Feature Space and Perceptron Decision Boundary
+figure('Name', 'Apple vs Pear Classification');
+hold on; grid on;
+
+% Split training and test indices by class safely
+trainApples = trainIdx(d(trainIdx) == 1);
+trainPears  = trainIdx(d(trainIdx) == -1);
+testApples  = testIdx(d(testIdx) == 1);
+testPears   = testIdx(d(testIdx) == -1);
+
+% Plot points using base MATLAB plot() (no toolbox required)
+plot(x1(trainApples), x2(trainApples), 'ro', 'MarkerSize', 9, 'LineWidth', 1.8, 'DisplayName', 'Train Apple');
+plot(x1(trainPears),  x2(trainPears),  'bx', 'MarkerSize', 9, 'LineWidth', 1.8, 'DisplayName', 'Train Pear');
+plot(x1(testApples),  x2(testApples),  'ro', 'MarkerSize', 8, 'MarkerFaceColor', 'r', 'DisplayName', 'Test Apple');
+plot(x1(testPears),   x2(testPears),   'bs', 'MarkerSize', 8, 'MarkerFaceColor', 'b', 'DisplayName', 'Test Pear');
+
+% Plot Perceptron decision boundary: w1*x1 + w2*x2 + b = 0
+x1_vals = linspace(min(x1)-0.05, max(x1)+0.05, 100);
+if abs(w2) > 1e-6
+    x2_vals = -(w1 * x1_vals + b) / w2;
+    plot(x1_vals, x2_vals, 'k--', 'LineWidth', 1.5, 'DisplayName', 'Perceptron Boundary');
+end
+
+xlabel('x_1');
+ylabel('x_2');
+title('Perceptron Decision Boundary & Feature Distribution');
+legend('Location', 'best');
+hold off;
