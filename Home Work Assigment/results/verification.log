@@ -1,0 +1,5 @@
+PASS: all 15023 windows independently checked against raw labels/timestamps.
+PASS: absent predicted-only class omitted from macro denominator; errors still penalize true class.
+PASS: batched exact top-25 agrees with independent direct Euclidean distances for four held-out queries.
+PASS: three pooled confusion matrices independently reproduced from prediction CSV.
+PASS: all primary outer macro-F1 values within [0,1].

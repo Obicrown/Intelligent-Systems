@@ -1,0 +1,7 @@
+__pycache__/
+*.dat
+*.zip
+*.npz
+*.mat
+matlab_results/
+results/outer_checkpoint.json
